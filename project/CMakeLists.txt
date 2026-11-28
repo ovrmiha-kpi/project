@@ -36,6 +36,9 @@ target_include_directories(anchor-server PRIVATE
 
 if(WIN32)
   target_link_libraries(anchor-server PRIVATE ws2_32)
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  # Географічні розрахунки використовують libm у Linux.
+  target_link_libraries(anchor-server PRIVATE m)
 endif()
 
 # Unit tests (no HTTP)
@@ -53,6 +56,10 @@ target_include_directories(anchor-tests PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}/third_party/cjson
 )
+
+if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  target_link_libraries(anchor-tests PRIVATE m)
+endif()
 
 enable_testing()
 add_test(NAME anchor-tests COMMAND anchor-tests)

@@ -1,0 +1,28 @@
+name: ANCHOR CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: C17 build and tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Configure CMake
+        run: cmake -S project -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build ANCHOR
+        run: cmake --build build --config Release --parallel 2
+      - name: Run unit tests
+        run: ctest --test-dir build -C Release --output-on-failure
