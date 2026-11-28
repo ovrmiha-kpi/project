@@ -1,0 +1,24 @@
+{
+  "scenarios": [
+    {
+      "id": "01_normal",
+      "name": "Normal traffic",
+      "duration_s": 60
+    },
+    {
+      "id": "02_jamming",
+      "name": "Coastal jammer",
+      "duration_s": 60
+    },
+    {
+      "id": "03_ais_spoof",
+      "name": "Ghost vessel",
+      "duration_s": 90
+    },
+    {
+      "id": "04_coordinated",
+      "name": "Coordinated attack",
+      "duration_s": 120
+    }
+  ]
+}

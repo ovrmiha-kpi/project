@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.710, 54.405] },
+      "properties": {
+        "detection_id": "s1-001",
+        "scene_id": "S1A_IW_GRDH_1SDV_20261128T045512",
+        "ts": "2026-11-28T04:55:12Z",
+        "length_m_est": 145,
+        "confidence": 0.91
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": { "type": "Point", "coordinates": [18.695, 54.398] },
+      "properties": {
+        "detection_id": "s1-002",
+        "scene_id": "S1A_IW_GRDH_1SDV_20261128T045512",
+        "ts": "2026-11-28T04:55:12Z",
+        "length_m_est": 98,
+        "confidence": 0.84
+      }
+    }
+  ]
+}

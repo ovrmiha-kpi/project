@@ -1,0 +1,30 @@
+{
+  "aoi_id": "gdansk",
+  "name": "Port of Gdansk",
+  "bbox": [18.55, 54.35, 18.85, 54.50],
+  "center_lon": 18.70,
+  "center_lat": 54.40,
+  "receivers": [
+    {
+      "id": "rx-north-breakwater",
+      "role": "harbour mouth",
+      "lat": 54.41,
+      "lon": 18.72,
+      "alt_m": 8.0
+    },
+    {
+      "id": "rx-vts-tower",
+      "role": "VTS reference",
+      "lat": 54.39,
+      "lon": 18.68,
+      "alt_m": 12.0
+    },
+    {
+      "id": "rx-inner-basin",
+      "role": "inner port",
+      "lat": 54.38,
+      "lon": 18.66,
+      "alt_m": 6.0
+    }
+  ]
+}

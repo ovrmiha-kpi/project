@@ -1,0 +1,5498 @@
+{
+  "scenario_id": "02_jamming",
+  "name": "Coastal jammer",
+  "duration_s": 60,
+  "tick_s": 1,
+  "timeline": [
+    {
+      "t": 0,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.425,
+          "lon": 18.705,
+          "sog_kn": 9.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.392,
+          "lon": 18.678,
+          "sog_kn": 6.2,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.415,
+          "lon": 18.735,
+          "sog_kn": 4.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.425,
+          "lon": 18.705,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.392,
+          "lon": 18.678,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.415,
+          "lon": 18.735,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 1,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424961,
+          "lon": 18.705006,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391997,
+          "lon": 18.678067,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41497,
+          "lon": 18.734957,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424961,
+          "lon": 18.705006,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391997,
+          "lon": 18.678067,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41497,
+          "lon": 18.734957,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 2,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424922,
+          "lon": 18.705012,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391993,
+          "lon": 18.678134,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41494,
+          "lon": 18.734913,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424922,
+          "lon": 18.705012,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391993,
+          "lon": 18.678134,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41494,
+          "lon": 18.734913,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 3,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424883,
+          "lon": 18.705018,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39199,
+          "lon": 18.678202,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41491,
+          "lon": 18.73487,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424883,
+          "lon": 18.705018,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39199,
+          "lon": 18.678202,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41491,
+          "lon": 18.73487,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 4,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424843,
+          "lon": 18.705024,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391986,
+          "lon": 18.678269,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41488,
+          "lon": 18.734826,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424843,
+          "lon": 18.705024,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391986,
+          "lon": 18.678269,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41488,
+          "lon": 18.734826,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 5,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424804,
+          "lon": 18.705029,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391983,
+          "lon": 18.678336,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41485,
+          "lon": 18.734783,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424804,
+          "lon": 18.705029,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391983,
+          "lon": 18.678336,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41485,
+          "lon": 18.734783,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 6,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424765,
+          "lon": 18.705035,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391979,
+          "lon": 18.678403,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414819,
+          "lon": 18.73474,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424765,
+          "lon": 18.705035,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391979,
+          "lon": 18.678403,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414819,
+          "lon": 18.73474,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 7,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424726,
+          "lon": 18.705041,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391976,
+          "lon": 18.67847,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414789,
+          "lon": 18.734696,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424726,
+          "lon": 18.705041,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391976,
+          "lon": 18.67847,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414789,
+          "lon": 18.734696,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 8,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424687,
+          "lon": 18.705047,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391973,
+          "lon": 18.678538,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414759,
+          "lon": 18.734653,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424687,
+          "lon": 18.705047,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391973,
+          "lon": 18.678538,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414759,
+          "lon": 18.734653,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 9,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424648,
+          "lon": 18.705053,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391969,
+          "lon": 18.678605,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414729,
+          "lon": 18.734609,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424648,
+          "lon": 18.705053,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391969,
+          "lon": 18.678605,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414729,
+          "lon": 18.734609,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 10,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424609,
+          "lon": 18.705059,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391966,
+          "lon": 18.678672,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414699,
+          "lon": 18.734566,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424609,
+          "lon": 18.705059,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391966,
+          "lon": 18.678672,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414699,
+          "lon": 18.734566,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 11,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 41.0,
+          "agc_db": 42.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 40.5,
+          "agc_db": 41.5,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.2
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 3,
+          "cn0_avg_dbhz": 39.8,
+          "agc_db": 41.0,
+          "osnma_status": "AUTHENTICATED",
+          "pvt_jump_m": 0.3
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.42457,
+          "lon": 18.705065,
+          "sog_kn": 8.5,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391962,
+          "lon": 18.678739,
+          "sog_kn": 8.5,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414669,
+          "lon": 18.734523,
+          "sog_kn": 8.5,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.42457,
+          "lon": 18.705065,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391962,
+          "lon": 18.678739,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414669,
+          "lon": 18.734523,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 12,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424547,
+          "lon": 18.705068,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39196,
+          "lon": 18.678779,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414651,
+          "lon": 18.734497,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424547,
+          "lon": 18.705068,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39196,
+          "lon": 18.678779,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414651,
+          "lon": 18.734497,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 13,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424524,
+          "lon": 18.705072,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391958,
+          "lon": 18.678818,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414634,
+          "lon": 18.734472,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424524,
+          "lon": 18.705072,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391958,
+          "lon": 18.678818,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414634,
+          "lon": 18.734472,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 14,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.4245,
+          "lon": 18.705075,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391956,
+          "lon": 18.678858,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414616,
+          "lon": 18.734446,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.4245,
+          "lon": 18.705075,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391956,
+          "lon": 18.678858,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414616,
+          "lon": 18.734446,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 15,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424477,
+          "lon": 18.705079,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391954,
+          "lon": 18.678897,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414598,
+          "lon": 18.734421,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424477,
+          "lon": 18.705079,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391954,
+          "lon": 18.678897,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414598,
+          "lon": 18.734421,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 16,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424454,
+          "lon": 18.705082,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391952,
+          "lon": 18.678937,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41458,
+          "lon": 18.734395,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424454,
+          "lon": 18.705082,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391952,
+          "lon": 18.678937,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41458,
+          "lon": 18.734395,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 17,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424431,
+          "lon": 18.705086,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39195,
+          "lon": 18.678977,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414563,
+          "lon": 18.73437,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424431,
+          "lon": 18.705086,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39195,
+          "lon": 18.678977,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414563,
+          "lon": 18.73437,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 18,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424408,
+          "lon": 18.705089,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391948,
+          "lon": 18.679016,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414545,
+          "lon": 18.734344,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424408,
+          "lon": 18.705089,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391948,
+          "lon": 18.679016,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414545,
+          "lon": 18.734344,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 19,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424385,
+          "lon": 18.705092,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391946,
+          "lon": 18.679056,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414527,
+          "lon": 18.734319,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424385,
+          "lon": 18.705092,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391946,
+          "lon": 18.679056,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414527,
+          "lon": 18.734319,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 20,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424362,
+          "lon": 18.705096,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391944,
+          "lon": 18.679095,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41451,
+          "lon": 18.734293,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424362,
+          "lon": 18.705096,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391944,
+          "lon": 18.679095,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41451,
+          "lon": 18.734293,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 21,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424339,
+          "lon": 18.705099,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391942,
+          "lon": 18.679135,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414492,
+          "lon": 18.734267,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424339,
+          "lon": 18.705099,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391942,
+          "lon": 18.679135,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414492,
+          "lon": 18.734267,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 22,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424316,
+          "lon": 18.705103,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39194,
+          "lon": 18.679174,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414474,
+          "lon": 18.734242,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424316,
+          "lon": 18.705103,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39194,
+          "lon": 18.679174,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414474,
+          "lon": 18.734242,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 23,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424293,
+          "lon": 18.705106,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391938,
+          "lon": 18.679214,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414457,
+          "lon": 18.734216,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424293,
+          "lon": 18.705106,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391938,
+          "lon": 18.679214,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414457,
+          "lon": 18.734216,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 24,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.42427,
+          "lon": 18.70511,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391936,
+          "lon": 18.679253,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414439,
+          "lon": 18.734191,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.42427,
+          "lon": 18.70511,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391936,
+          "lon": 18.679253,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414439,
+          "lon": 18.734191,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 25,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424247,
+          "lon": 18.705113,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391934,
+          "lon": 18.679293,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414421,
+          "lon": 18.734165,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424247,
+          "lon": 18.705113,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391934,
+          "lon": 18.679293,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414421,
+          "lon": 18.734165,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 26,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424224,
+          "lon": 18.705117,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391932,
+          "lon": 18.679332,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414403,
+          "lon": 18.73414,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424224,
+          "lon": 18.705117,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391932,
+          "lon": 18.679332,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414403,
+          "lon": 18.73414,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 27,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424201,
+          "lon": 18.70512,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39193,
+          "lon": 18.679372,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414386,
+          "lon": 18.734114,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424201,
+          "lon": 18.70512,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39193,
+          "lon": 18.679372,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414386,
+          "lon": 18.734114,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 28,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424178,
+          "lon": 18.705124,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391928,
+          "lon": 18.679411,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414368,
+          "lon": 18.734089,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424178,
+          "lon": 18.705124,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391928,
+          "lon": 18.679411,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414368,
+          "lon": 18.734089,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 29,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424155,
+          "lon": 18.705127,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391926,
+          "lon": 18.679451,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41435,
+          "lon": 18.734063,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424155,
+          "lon": 18.705127,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391926,
+          "lon": 18.679451,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41435,
+          "lon": 18.734063,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 30,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424132,
+          "lon": 18.705131,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391924,
+          "lon": 18.67949,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414333,
+          "lon": 18.734038,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424132,
+          "lon": 18.705131,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391924,
+          "lon": 18.67949,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414333,
+          "lon": 18.734038,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 31,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424109,
+          "lon": 18.705134,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391922,
+          "lon": 18.67953,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414315,
+          "lon": 18.734012,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424109,
+          "lon": 18.705134,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391922,
+          "lon": 18.67953,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414315,
+          "lon": 18.734012,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 32,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424086,
+          "lon": 18.705137,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39192,
+          "lon": 18.67957,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414297,
+          "lon": 18.733987,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424086,
+          "lon": 18.705137,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39192,
+          "lon": 18.67957,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414297,
+          "lon": 18.733987,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 33,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424063,
+          "lon": 18.705141,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391918,
+          "lon": 18.679609,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41428,
+          "lon": 18.733961,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424063,
+          "lon": 18.705141,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391918,
+          "lon": 18.679609,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41428,
+          "lon": 18.733961,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 34,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.42404,
+          "lon": 18.705144,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391916,
+          "lon": 18.679649,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414262,
+          "lon": 18.733936,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.42404,
+          "lon": 18.705144,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391916,
+          "lon": 18.679649,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414262,
+          "lon": 18.733936,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 35,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.424017,
+          "lon": 18.705148,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391914,
+          "lon": 18.679688,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414244,
+          "lon": 18.73391,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.424017,
+          "lon": 18.705148,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391914,
+          "lon": 18.679688,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414244,
+          "lon": 18.73391,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 36,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423994,
+          "lon": 18.705151,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391912,
+          "lon": 18.679728,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414226,
+          "lon": 18.733885,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423994,
+          "lon": 18.705151,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391912,
+          "lon": 18.679728,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414226,
+          "lon": 18.733885,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 37,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423971,
+          "lon": 18.705155,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39191,
+          "lon": 18.679767,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414209,
+          "lon": 18.733859,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423971,
+          "lon": 18.705155,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39191,
+          "lon": 18.679767,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414209,
+          "lon": 18.733859,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 38,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423948,
+          "lon": 18.705158,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391908,
+          "lon": 18.679807,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414191,
+          "lon": 18.733834,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423948,
+          "lon": 18.705158,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391908,
+          "lon": 18.679807,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414191,
+          "lon": 18.733834,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 39,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423925,
+          "lon": 18.705162,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391906,
+          "lon": 18.679846,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414173,
+          "lon": 18.733808,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423925,
+          "lon": 18.705162,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391906,
+          "lon": 18.679846,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414173,
+          "lon": 18.733808,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 40,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423902,
+          "lon": 18.705165,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391904,
+          "lon": 18.679886,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414156,
+          "lon": 18.733783,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423902,
+          "lon": 18.705165,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391904,
+          "lon": 18.679886,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414156,
+          "lon": 18.733783,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 41,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423879,
+          "lon": 18.705169,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391902,
+          "lon": 18.679925,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414138,
+          "lon": 18.733757,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423879,
+          "lon": 18.705169,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391902,
+          "lon": 18.679925,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414138,
+          "lon": 18.733757,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 42,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423856,
+          "lon": 18.705172,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.3919,
+          "lon": 18.679965,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41412,
+          "lon": 18.733731,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423856,
+          "lon": 18.705172,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.3919,
+          "lon": 18.679965,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41412,
+          "lon": 18.733731,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 43,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423833,
+          "lon": 18.705176,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391898,
+          "lon": 18.680004,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414103,
+          "lon": 18.733706,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423833,
+          "lon": 18.705176,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391898,
+          "lon": 18.680004,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414103,
+          "lon": 18.733706,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 44,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.42381,
+          "lon": 18.705179,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391896,
+          "lon": 18.680044,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414085,
+          "lon": 18.73368,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.42381,
+          "lon": 18.705179,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391896,
+          "lon": 18.680044,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414085,
+          "lon": 18.73368,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 45,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423787,
+          "lon": 18.705182,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391894,
+          "lon": 18.680083,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414067,
+          "lon": 18.733655,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423787,
+          "lon": 18.705182,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391894,
+          "lon": 18.680083,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414067,
+          "lon": 18.733655,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 46,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423764,
+          "lon": 18.705186,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391892,
+          "lon": 18.680123,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414049,
+          "lon": 18.733629,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423764,
+          "lon": 18.705186,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391892,
+          "lon": 18.680123,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414049,
+          "lon": 18.733629,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 47,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423741,
+          "lon": 18.705189,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39189,
+          "lon": 18.680163,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414032,
+          "lon": 18.733604,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423741,
+          "lon": 18.705189,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39189,
+          "lon": 18.680163,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414032,
+          "lon": 18.733604,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 48,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423718,
+          "lon": 18.705193,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391888,
+          "lon": 18.680202,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.414014,
+          "lon": 18.733578,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423718,
+          "lon": 18.705193,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391888,
+          "lon": 18.680202,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.414014,
+          "lon": 18.733578,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 49,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423695,
+          "lon": 18.705196,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391886,
+          "lon": 18.680242,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413996,
+          "lon": 18.733553,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423695,
+          "lon": 18.705196,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391886,
+          "lon": 18.680242,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413996,
+          "lon": 18.733553,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 50,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423672,
+          "lon": 18.7052,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391884,
+          "lon": 18.680281,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413979,
+          "lon": 18.733527,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423672,
+          "lon": 18.7052,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391884,
+          "lon": 18.680281,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413979,
+          "lon": 18.733527,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 51,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423649,
+          "lon": 18.705203,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391882,
+          "lon": 18.680321,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413961,
+          "lon": 18.733502,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423649,
+          "lon": 18.705203,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391882,
+          "lon": 18.680321,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413961,
+          "lon": 18.733502,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 52,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423626,
+          "lon": 18.705207,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39188,
+          "lon": 18.68036,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413943,
+          "lon": 18.733476,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423626,
+          "lon": 18.705207,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39188,
+          "lon": 18.68036,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413943,
+          "lon": 18.733476,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 53,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423603,
+          "lon": 18.70521,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391878,
+          "lon": 18.6804,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413926,
+          "lon": 18.733451,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423603,
+          "lon": 18.70521,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391878,
+          "lon": 18.6804,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413926,
+          "lon": 18.733451,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 54,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.42358,
+          "lon": 18.705214,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391876,
+          "lon": 18.680439,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413908,
+          "lon": 18.733425,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.42358,
+          "lon": 18.705214,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391876,
+          "lon": 18.680439,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413908,
+          "lon": 18.733425,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 55,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423557,
+          "lon": 18.705217,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391874,
+          "lon": 18.680479,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.41389,
+          "lon": 18.7334,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423557,
+          "lon": 18.705217,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391874,
+          "lon": 18.680479,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.41389,
+          "lon": 18.7334,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 56,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423534,
+          "lon": 18.705221,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391872,
+          "lon": 18.680518,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413872,
+          "lon": 18.733374,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423534,
+          "lon": 18.705221,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391872,
+          "lon": 18.680518,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413872,
+          "lon": 18.733374,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 57,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423511,
+          "lon": 18.705224,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.39187,
+          "lon": 18.680558,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413855,
+          "lon": 18.733349,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423511,
+          "lon": 18.705224,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.39187,
+          "lon": 18.680558,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413855,
+          "lon": 18.733349,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 58,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423488,
+          "lon": 18.705227,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391868,
+          "lon": 18.680597,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413837,
+          "lon": 18.733323,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423488,
+          "lon": 18.705227,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391868,
+          "lon": 18.680597,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413837,
+          "lon": 18.733323,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 59,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423465,
+          "lon": 18.705231,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391866,
+          "lon": 18.680637,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413819,
+          "lon": 18.733298,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423465,
+          "lon": 18.705231,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391866,
+          "lon": 18.680637,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413819,
+          "lon": 18.733298,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "t": 60,
+      "gnss": [
+        {
+          "receiver_id": "rx-north-breakwater",
+          "lat": 54.41,
+          "lon": 18.72,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 14.0,
+          "agc_db": 18.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-vts-tower",
+          "lat": 54.39,
+          "lon": 18.68,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 17.0,
+          "agc_db": 22.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        },
+        {
+          "receiver_id": "rx-inner-basin",
+          "lat": 54.38,
+          "lon": 18.66,
+          "fix_status": 0,
+          "cn0_avg_dbhz": 20.0,
+          "agc_db": 26.0,
+          "osnma_status": "UNKNOWN",
+          "pvt_jump_m": 0.0
+        }
+      ],
+      "ais": [
+        {
+          "mmsi": "261000123",
+          "name": "BALTIC STAR",
+          "lat": 54.423442,
+          "lon": 18.705234,
+          "sog_kn": 5.0,
+          "cog_deg": 175,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000456",
+          "name": "GDYNIA WAVE",
+          "lat": 54.391864,
+          "lon": 18.680677,
+          "sog_kn": 5.0,
+          "cog_deg": 95,
+          "role": "trusted"
+        },
+        {
+          "mmsi": "261000789",
+          "name": "PORT PILOT 2",
+          "lat": 54.413802,
+          "lon": 18.733272,
+          "sog_kn": 5.0,
+          "cog_deg": 220,
+          "role": "trusted"
+        }
+      ],
+      "sar": [
+        {
+          "detection_id": "s1-001",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.423442,
+          "lon": 18.705234,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-002",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.391864,
+          "lon": 18.680677,
+          "length_m_est": 120,
+          "confidence": 0.9
+        },
+        {
+          "detection_id": "s1-003",
+          "scene_id": "S1A_IW_GRDH_DEMO",
+          "lat": 54.413802,
+          "lon": 18.733272,
+          "length_m_est": 120,
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}
