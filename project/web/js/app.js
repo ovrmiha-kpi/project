@@ -34,19 +34,31 @@
   }
 
   function setPhase(state) {
+    const running = Boolean(state.running);
     const codes = (state.alerts_active || []).map((a) => a.code);
+
+    // Спочатку відрізняємо зупинений програвач від активної атаки.
+    if (!running) {
+      phaseEl.dataset.phase = "idle";
+      if (!state.scenario_id) {
+        phaseEl.textContent = "STANDBY";
+      } else if (Number(state.duration_s) > 0 && Number(state.t) >= Number(state.duration_s)) {
+        phaseEl.textContent = "ENDED";
+      } else {
+        phaseEl.textContent = "STOPPED";
+      }
+      return;
+    }
+
     if (codes.includes("SPOOFING_SIGNAL") || codes.includes("AIS_SPOOF")) {
       phaseEl.dataset.phase = "spoof";
       phaseEl.textContent = "SPOOF DETECTED";
     } else if (codes.includes("JAMMING")) {
       phaseEl.dataset.phase = "jam";
       phaseEl.textContent = "JAMMING";
-    } else if (state.running) {
+    } else {
       phaseEl.dataset.phase = "ok";
       phaseEl.textContent = "INTEGRITY OK";
-    } else {
-      phaseEl.dataset.phase = "idle";
-      phaseEl.textContent = "STANDBY";
     }
   }
 
@@ -237,6 +249,8 @@
     storyText.textContent = STORIES[id] || storyText.textContent;
     await AnchorAPI.setSpeed(Number(speedSelect.value));
     await AnchorAPI.start(id);
+    // Синхронізуємо індикатор одразу, не чекаючи наступного WS-тику.
+    applyState(await AnchorAPI.state());
   }
 
   siteSelect.onchange = async () => {
@@ -256,8 +270,8 @@
   document.getElementById("btn-run").onclick = startSelected;
   document.getElementById("btn-stop").onclick = async () => {
     await AnchorAPI.stop();
-    phaseEl.dataset.phase = "idle";
-    phaseEl.textContent = "STANDBY";
+    // Залишаємо докази на екрані, але явно показуємо STOPPED.
+    applyState(await AnchorAPI.state());
   };
   document.getElementById("btn-demo").onclick = async () => {
     select.value = "04_coordinated";
