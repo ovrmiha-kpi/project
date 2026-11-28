@@ -1,7 +1,9 @@
 const AnchorMap = (() => {
   let map;
   let ready = false;
-  const trails = new Map(); // mmsi -> [[lon,lat], ...]
+  let pendingState = null;
+  const trails = new Map();
+  const htmlMarkers = new Map(); // key -> maplibregl.Marker
   const empty = { type: "FeatureCollection", features: [] };
 
   function shipImage(color) {
@@ -9,7 +11,6 @@ const AnchorMap = (() => {
     c.width = 64;
     c.height = 64;
     const ctx = c.getContext("2d");
-    ctx.clearRect(0, 0, 64, 64);
     ctx.translate(32, 32);
     ctx.fillStyle = color;
     ctx.strokeStyle = "#041018";
@@ -25,12 +26,41 @@ const AnchorMap = (() => {
     return c;
   }
 
+  function makeDotEl(color, label, kind) {
+    const el = document.createElement("div");
+    el.className = `map-marker map-marker-${kind || "dot"}`;
+    el.innerHTML = `<span class="map-dot" style="background:${color}"></span><span class="map-label">${label || ""}</span>`;
+    return el;
+  }
+
+  function clearHtmlMarkers(prefix) {
+    for (const [key, marker] of htmlMarkers.entries()) {
+      if (!prefix || key.startsWith(prefix)) {
+        marker.remove();
+        htmlMarkers.delete(key);
+      }
+    }
+  }
+
+  function upsertMarker(key, lon, lat, el) {
+    if (lon == null || lat == null || Number.isNaN(lon) || Number.isNaN(lat)) return;
+    let marker = htmlMarkers.get(key);
+    if (!marker) {
+      marker = new maplibregl.Marker({ element: el, anchor: "bottom" }).setLngLat([lon, lat]).addTo(map);
+      htmlMarkers.set(key, marker);
+    } else {
+      marker.setLngLat([lon, lat]);
+      const node = marker.getElement();
+      if (node && el.innerHTML) node.innerHTML = el.innerHTML;
+      if (el.className) node.className = el.className;
+    }
+  }
+
   function init(center) {
     map = new maplibregl.Map({
       container: "map",
       style: {
         version: 8,
-        glyphs: "https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf",
         sources: {
           basemap: {
             type: "raster",
@@ -38,23 +68,27 @@ const AnchorMap = (() => {
               "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}",
             ],
             tileSize: 256,
-            attribution: "Esri · Dark Gray Canvas",
+            attribution: "Esri — Dark Gray Canvas | MapLibre",
           },
         },
         layers: [{ id: "basemap", type: "raster", source: "basemap" }],
       },
       center: center || [18.7, 54.4],
-      zoom: 11.8,
-      pitch: 35,
-      bearing: -18,
+      zoom: 12,
+      pitch: 0,
+      bearing: 0,
     });
 
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
 
     map.on("load", () => {
-      map.addImage("ship-trusted", shipImage("#5ea1ff"));
-      map.addImage("ship-ghost", shipImage("#ff4d6d"));
-      map.addImage("ship-spoofed", shipImage("#ff7a59"));
+      try {
+        map.addImage("ship-trusted", shipImage("#5ea1ff"));
+        map.addImage("ship-ghost", shipImage("#ff4d6d"));
+        map.addImage("ship-spoofed", shipImage("#ff7a59"));
+      } catch (e) {
+        console.warn("ship icons failed", e);
+      }
 
       map.addSource("trails", { type: "geojson", data: empty });
       map.addSource("zone", { type: "geojson", data: empty });
@@ -68,22 +102,14 @@ const AnchorMap = (() => {
         id: "zone-fill",
         type: "fill",
         source: "zone",
-        paint: {
-          "fill-color": "#ff4d6d",
-          "fill-opacity": 0.12,
-        },
+        paint: { "fill-color": "#ff4d6d", "fill-opacity": 0.18 },
       });
       map.addLayer({
         id: "zone-outline",
         type: "line",
         source: "zone",
-        paint: {
-          "line-color": "#ff4d6d",
-          "line-width": 2,
-          "line-dasharray": [2, 1.5],
-        },
+        paint: { "line-color": "#ff4d6d", "line-width": 2.5, "line-dasharray": [2, 1.2] },
       });
-
       map.addLayer({
         id: "trails-line",
         type: "line",
@@ -98,29 +124,29 @@ const AnchorMap = (() => {
             "#ff7a59",
             "#5ea1ff",
           ],
-          "line-width": 2.4,
-          "line-opacity": 0.75,
+          "line-width": 3,
+          "line-opacity": 0.9,
         },
       });
-
       map.addLayer({
         id: "links-line",
         type: "line",
         source: "links",
         paint: {
           "line-color": "#ffb020",
-          "line-width": 2,
-          "line-dasharray": [1.5, 1.5],
-          "line-opacity": 0.85,
+          "line-width": 2.5,
+          "line-dasharray": [1.4, 1.2],
+          "line-opacity": 0.95,
         },
       });
 
+      /* Always-visible circle fallbacks */
       map.addLayer({
         id: "gnss-circle",
         type: "circle",
         source: "gnss",
         paint: {
-          "circle-radius": 9,
+          "circle-radius": 11,
           "circle-color": [
             "case",
             ["<", ["get", "cn0"], 25],
@@ -130,69 +156,83 @@ const AnchorMap = (() => {
             "#2ad4c5",
           ],
           "circle-stroke-width": 2,
-          "circle-stroke-color": "#041018",
+          "circle-stroke-color": "#ffffff",
         },
       });
-
       map.addLayer({
         id: "sar-circle",
         type: "circle",
         source: "sar",
         paint: {
-          "circle-radius": 7,
+          "circle-radius": 9,
           "circle-color": "#ffb020",
-          "circle-opacity": 0.9,
-          "circle-stroke-width": 1.5,
-          "circle-stroke-color": "#3a2500",
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
         },
       });
-
       map.addLayer({
-        id: "ais-symbol",
-        type: "symbol",
+        id: "ais-circle",
+        type: "circle",
         source: "ais",
-        layout: {
-          "icon-image": [
+        paint: {
+          "circle-radius": 10,
+          "circle-color": [
             "match",
             ["get", "role"],
             "ghost",
-            "ship-ghost",
+            "#ff4d6d",
             "spoofed",
-            "ship-spoofed",
-            "ship-trusted",
+            "#ff7a59",
+            "#5ea1ff",
           ],
-          "icon-size": 0.55,
-          "icon-rotate": ["get", "cog"],
-          "icon-rotation-alignment": "map",
-          "icon-allow-overlap": true,
-          "text-field": ["get", "name"],
-          "text-font": ["Open Sans Regular", "Arial Unicode MS Regular"],
-          "text-offset": [0, 1.6],
-          "text-size": 11,
-          "text-optional": true,
-        },
-        paint: {
-          "text-color": "#d7e7f5",
-          "text-halo-color": "#041018",
-          "text-halo-width": 1.2,
+          "circle-stroke-width": 2,
+          "circle-stroke-color": "#ffffff",
         },
       });
-
       map.addLayer({
         id: "alerts-circle",
         type: "circle",
         source: "alerts",
         paint: {
-          "circle-radius": 16,
+          "circle-radius": 18,
           "circle-color": "#ff4d6d",
-          "circle-opacity": 0.22,
+          "circle-opacity": 0.25,
           "circle-stroke-width": 2,
           "circle-stroke-color": "#ff4d6d",
         },
       });
 
+      if (map.hasImage("ship-trusted")) {
+        map.addLayer({
+          id: "ais-symbol",
+          type: "symbol",
+          source: "ais",
+          layout: {
+            "icon-image": [
+              "match",
+              ["get", "role"],
+              "ghost",
+              "ship-ghost",
+              "spoofed",
+              "ship-spoofed",
+              "ship-trusted",
+            ],
+            "icon-size": 0.6,
+            "icon-rotate": ["get", "cog"],
+            "icon-rotation-alignment": "map",
+            "icon-allow-overlap": true,
+          },
+        });
+      }
+
       ready = true;
+      if (pendingState) {
+        setState(pendingState);
+        pendingState = null;
+      }
     });
+
+    map.on("error", (e) => console.warn("map error", e && e.error));
 
     return map;
   }
@@ -200,11 +240,13 @@ const AnchorMap = (() => {
   function fc(points, propsFn) {
     return {
       type: "FeatureCollection",
-      features: (points || []).map((p, i) => ({
-        type: "Feature",
-        geometry: { type: "Point", coordinates: [p.lon, p.lat] },
-        properties: propsFn ? propsFn(p, i) : {},
-      })),
+      features: (points || [])
+        .filter((p) => p && p.lon != null && p.lat != null)
+        .map((p, i) => ({
+          type: "Feature",
+          geometry: { type: "Point", coordinates: [Number(p.lon), Number(p.lat)] },
+          properties: propsFn ? propsFn(p, i) : {},
+        })),
     };
   }
 
@@ -214,12 +256,11 @@ const AnchorMap = (() => {
       const arr = trails.get(a.mmsi) || [];
       const last = arr[arr.length - 1];
       if (!last || last[0] !== a.lon || last[1] !== a.lat) {
-        arr.push([a.lon, a.lat]);
+        arr.push([Number(a.lon), Number(a.lat)]);
         if (arr.length > 80) arr.shift();
       }
       trails.set(a.mmsi, arr);
     });
-
     const features = [];
     for (const [mmsi, coords] of trails.entries()) {
       if (coords.length < 2) continue;
@@ -236,8 +277,7 @@ const AnchorMap = (() => {
   function mismatchLinks(ais, sar) {
     const features = [];
     (ais || []).forEach((a) => {
-      if (a.role !== "spoofed" && a.role !== "ghost") return;
-      // link spoofed AIS to nearest SAR if any (visual "claimed vs seen")
+      if (a.role !== "spoofed") return;
       let best = null;
       let bestD = Infinity;
       (sar || []).forEach((s) => {
@@ -247,14 +287,14 @@ const AnchorMap = (() => {
           best = s;
         }
       });
-      if (best && a.role === "spoofed") {
+      if (best) {
         features.push({
           type: "Feature",
           geometry: {
             type: "LineString",
             coordinates: [
-              [a.lon, a.lat],
-              [best.lon, best.lat],
+              [Number(a.lon), Number(a.lat)],
+              [Number(best.lon), Number(best.lat)],
             ],
           },
           properties: { kind: "mismatch" },
@@ -264,8 +304,42 @@ const AnchorMap = (() => {
     return { type: "FeatureCollection", features };
   }
 
+  function syncHtmlMarkers(state) {
+    const seen = new Set();
+    (state.ais || []).forEach((a) => {
+      const role = a.role || "trusted";
+      const color = role === "ghost" || role === "spoofed" ? "#ff4d6d" : "#5ea1ff";
+      const key = `ais:${a.mmsi}`;
+      seen.add(key);
+      upsertMarker(key, Number(a.lon), Number(a.lat), makeDotEl(color, a.name || a.mmsi, role));
+    });
+    (state.gnss || []).forEach((g) => {
+      const key = `gnss:${g.receiver_id}`;
+      seen.add(key);
+      const bad = g.osnma_status === "FAILED" || (g.cn0_avg_dbhz != null && g.cn0_avg_dbhz < 25);
+      upsertMarker(
+        key,
+        Number(g.lon),
+        Number(g.lat),
+        makeDotEl(bad ? "#ffb020" : "#2ad4c5", g.receiver_id.replace("rx-", ""), "gnss")
+      );
+    });
+    (state.sar || []).forEach((s, i) => {
+      const key = `sar:${s.detection_id || i}`;
+      seen.add(key);
+      upsertMarker(key, Number(s.lon), Number(s.lat), makeDotEl("#ffb020", "S1", "sar"));
+    });
+    for (const key of [...htmlMarkers.keys()]) {
+      if (!seen.has(key)) {
+        htmlMarkers.get(key).remove();
+        htmlMarkers.delete(key);
+      }
+    }
+  }
+
   function resetTrails() {
     trails.clear();
+    clearHtmlMarkers();
   }
 
   function circlePolygon(lon, lat, radiusM, steps = 64) {
@@ -275,7 +349,10 @@ const AnchorMap = (() => {
     const mPerDegLon = 111320 * Math.cos(latRad);
     for (let i = 0; i <= steps; i++) {
       const a = (i / steps) * Math.PI * 2;
-      coords.push([lon + (radiusM * Math.sin(a)) / mPerDegLon, lat + (radiusM * Math.cos(a)) / mPerDegLat]);
+      coords.push([
+        lon + (radiusM * Math.sin(a)) / mPerDegLon,
+        lat + (radiusM * Math.cos(a)) / mPerDegLat,
+      ]);
     }
     return {
       type: "FeatureCollection",
@@ -289,60 +366,127 @@ const AnchorMap = (() => {
     };
   }
 
+  function fitToState(state) {
+    const pts = [];
+    (state.ais || []).forEach((p) => pts.push([Number(p.lon), Number(p.lat)]));
+    (state.gnss || []).forEach((p) => pts.push([Number(p.lon), Number(p.lat)]));
+    (state.sar || []).forEach((p) => pts.push([Number(p.lon), Number(p.lat)]));
+    if (pts.length < 1) return;
+    if (pts.length === 1) {
+      map.easeTo({ center: pts[0], zoom: 12.5, duration: 400 });
+      return;
+    }
+    const bounds = pts.reduce(
+      (b, c) => b.extend(c),
+      new maplibregl.LngLatBounds(pts[0], pts[0])
+    );
+    map.fitBounds(bounds, { padding: 70, maxZoom: 13, duration: 450 });
+  }
+
+  let didFit = false;
+
   function setState(state) {
-    if (!map || !ready) return;
+    if (!map) return;
+    if (!ready) {
+      pendingState = state;
+      return;
+    }
     const ops = state.ops || {};
     const zone = ops.zone || {};
-    if (ops.interference_active && zone.lat != null && zone.lon != null && zone.radius_m) {
-      map.getSource("zone").setData(circlePolygon(zone.lon, zone.lat, zone.radius_m));
-    } else {
-      map.getSource("zone").setData(empty);
+    try {
+      if (ops.interference_active && zone.lat != null && zone.lon != null && zone.radius_m) {
+        map.getSource("zone").setData(circlePolygon(Number(zone.lon), Number(zone.lat), Number(zone.radius_m)));
+      } else {
+        map.getSource("zone").setData(empty);
+      }
+      map.getSource("gnss").setData(
+        fc(state.gnss, (g) => ({
+          id: g.receiver_id,
+          cn0: g.cn0_avg_dbhz,
+          osnma: g.osnma_status,
+        }))
+      );
+      map.getSource("ais").setData(
+        fc(state.ais, (a) => ({
+          mmsi: a.mmsi,
+          name: a.name,
+          role: a.role || "trusted",
+          cog: a.cog_deg || 0,
+          sog: a.sog_kn || 0,
+        }))
+      );
+      map.getSource("sar").setData(
+        fc(state.sar, (s) => ({ id: s.detection_id, conf: s.confidence }))
+      );
+      map.getSource("alerts").setData(
+        fc(state.alerts_active, (a) => ({ code: a.code, severity: a.severity }))
+      );
+      map.getSource("trails").setData(updateTrails(state.ais));
+      map.getSource("links").setData(mismatchLinks(state.ais, state.sar));
+      syncHtmlMarkers(state);
+      if (!didFit && ((state.ais && state.ais.length) || (state.gnss && state.gnss.length))) {
+        fitToState(state);
+        didFit = true;
+      }
+    } catch (e) {
+      console.warn("setState failed", e);
     }
-    map.getSource("gnss").setData(
-      fc(state.gnss, (g) => ({
-        id: g.receiver_id,
-        cn0: g.cn0_avg_dbhz,
-        osnma: g.osnma_status,
-      }))
-    );
-    map.getSource("ais").setData(
-      fc(state.ais, (a) => ({
-        mmsi: a.mmsi,
-        name: a.name,
-        role: a.role || "trusted",
-        cog: a.cog_deg || 0,
-        sog: a.sog_kn || 0,
-      }))
-    );
-    map.getSource("sar").setData(
-      fc(state.sar, (s) => ({ id: s.detection_id, conf: s.confidence }))
-    );
-    map.getSource("alerts").setData(
-      fc(state.alerts_active, (a) => ({ code: a.code, severity: a.severity }))
-    );
-    map.getSource("trails").setData(updateTrails(state.ais));
-    map.getSource("links").setData(mismatchLinks(state.ais, state.sar));
   }
 
   function setLayerVisible(id, visible) {
     if (!map || !ready) return;
     const vis = visible ? "visible" : "none";
     const mapping = {
-      ais: ["ais-symbol"],
+      ais: ["ais-circle", "ais-symbol"],
       trails: ["trails-line", "links-line"],
       sar: ["sar-circle"],
       gnss: ["gnss-circle"],
       alerts: ["alerts-circle"],
+      zone: ["zone-fill", "zone-outline"],
     };
     (mapping[id] || []).forEach((layer) => {
       if (map.getLayer(layer)) map.setLayoutProperty(layer, "visibility", vis);
     });
+    /* HTML markers follow AIS/GNSS/SAR toggles roughly */
+    if (id === "ais") {
+      for (const [key, marker] of htmlMarkers.entries()) {
+        if (key.startsWith("ais:")) marker.getElement().style.display = visible ? "" : "none";
+      }
+    }
+    if (id === "gnss") {
+      for (const [key, marker] of htmlMarkers.entries()) {
+        if (key.startsWith("gnss:")) marker.getElement().style.display = visible ? "" : "none";
+      }
+    }
+    if (id === "sar") {
+      for (const [key, marker] of htmlMarkers.entries()) {
+        if (key.startsWith("sar:")) marker.getElement().style.display = visible ? "" : "none";
+      }
+    }
   }
 
-  function flyTo(lon, lat) {
+  function flyTo(lon, lat, zoom = 13.4) {
     if (!map) return;
-    map.flyTo({ center: [lon, lat], zoom: 13.4, speed: 0.7, pitch: 45 });
+    map.flyTo({ center: [Number(lon), Number(lat)], zoom, speed: 0.7, pitch: 0 });
   }
 
-  return { init, setState, setLayerVisible, flyTo, resetTrails };
+  function setCenter(lon, lat, zoom = 12) {
+    if (!map) return;
+    didFit = false;
+    map.jumpTo({ center: [Number(lon), Number(lat)], zoom, pitch: 0, bearing: 0 });
+  }
+
+  function resetTrailsAndFit() {
+    resetTrails();
+    didFit = false;
+  }
+
+  return {
+    init,
+    setState,
+    setLayerVisible,
+    flyTo,
+    resetTrails: resetTrailsAndFit,
+    setCenter,
+  };
 })();

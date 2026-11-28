@@ -45,6 +45,19 @@ char *anchor_alert_to_json(const AnchorAlert *a);
 char *anchor_site_meta_to_json(const AnchorAoi *aoi, int trust_score);
 char *anchor_scenarios_to_json(const AnchorScenarioInfo *list, size_t n);
 char *anchor_incident_to_json(const AnchorSiteState *st, const AnchorAoi *aoi);
+int anchor_incident_save(const char *data_root, const AnchorSiteState *st, const AnchorAoi *aoi,
+                         char *out_path, size_t out_path_sz);
+char *anchor_incidents_index_json(const char *data_root);
+
+typedef struct {
+  char id[ANCHOR_ID_LEN];
+  char name[ANCHOR_NAME_LEN];
+  char aoi_file[ANCHOR_NAME_LEN];
+  char country[64];
+} AnchorSiteInfo;
+
+int anchor_load_sites_index(const char *path, AnchorSiteInfo *out, size_t max_n, size_t *n_out);
+char *anchor_sites_to_json(const AnchorSiteInfo *list, size_t n);
 
 #ifdef __cplusplus
 }

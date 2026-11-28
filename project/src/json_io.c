@@ -6,6 +6,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifdef _WIN32
+#include <direct.h>
+#else
+#include <sys/stat.h>
+#include <sys/types.h>
+#endif
+
 static char *read_file(const char *path, long *out_len) {
   FILE *f = fopen(path, "rb");
   long len;
@@ -72,6 +79,8 @@ int anchor_load_aoi(const char *path, AnchorAoi *out) {
 
   copy_str(out->aoi_id, sizeof(out->aoi_id), root, "aoi_id");
   copy_str(out->name, sizeof(out->name), root, "name");
+  copy_str(out->country, sizeof(out->country), root, "country");
+  copy_str(out->authority, sizeof(out->authority), root, "authority");
   out->center_lon = get_num(root, "center_lon", 18.70);
   out->center_lat = get_num(root, "center_lat", 54.40);
   bbox = cJSON_GetObjectItemCaseSensitive(root, "bbox");
@@ -92,6 +101,18 @@ int anchor_load_aoi(const char *path, AnchorAoi *out) {
     n++;
   }
   out->n_receivers = n;
+  {
+    cJSON *contacts = cJSON_GetObjectItemCaseSensitive(root, "contacts");
+    size_t nc = 0;
+    cJSON_ArrayForEach(it, contacts) {
+      if (nc >= 8) break;
+      copy_str(out->contacts[nc].role, sizeof(out->contacts[nc].role), it, "role");
+      copy_str(out->contacts[nc].name, sizeof(out->contacts[nc].name), it, "name");
+      copy_str(out->contacts[nc].channel, sizeof(out->contacts[nc].channel), it, "channel");
+      nc++;
+    }
+    out->n_contacts = nc;
+  }
   cJSON_Delete(root);
   return 0;
 }
@@ -352,7 +373,20 @@ char *anchor_state_to_json(const AnchorSiteState *st) {
   cJSON *alerts;
   size_t i;
   char *s;
-  if (!st) return NULL;
+  if (!st) {
+    o = cJSON_CreateObject();
+    cJSON_AddStringToObject(o, "scenario_id", "");
+    cJSON_AddNumberToObject(o, "t", 0);
+    cJSON_AddNumberToObject(o, "trust_score", 100);
+    cJSON_AddBoolToObject(o, "running", 0);
+    cJSON_AddItemToObject(o, "gnss", cJSON_CreateArray());
+    cJSON_AddItemToObject(o, "ais", cJSON_CreateArray());
+    cJSON_AddItemToObject(o, "sar", cJSON_CreateArray());
+    cJSON_AddItemToObject(o, "alerts_active", cJSON_CreateArray());
+    s = cJSON_PrintUnformatted(o);
+    cJSON_Delete(o);
+    return s;
+  }
   o = cJSON_CreateObject();
   cJSON_AddStringToObject(o, "scenario_id", st->scenario_id);
   cJSON_AddNumberToObject(o, "t", st->t);
@@ -490,10 +524,14 @@ char *anchor_site_meta_to_json(const AnchorAoi *aoi, int trust_score) {
   cJSON *o = cJSON_CreateObject();
   cJSON *bbox = cJSON_CreateArray();
   cJSON *recs = cJSON_CreateArray();
+  cJSON *contacts = cJSON_CreateArray();
   size_t i;
   char *s;
+  if (!aoi) return cJSON_PrintUnformatted(cJSON_CreateObject());
   cJSON_AddStringToObject(o, "aoi_id", aoi->aoi_id);
   cJSON_AddStringToObject(o, "name", aoi->name);
+  cJSON_AddStringToObject(o, "country", aoi->country);
+  cJSON_AddStringToObject(o, "authority", aoi->authority);
   cJSON_AddItemToArray(bbox, cJSON_CreateNumber(aoi->bbox[0]));
   cJSON_AddItemToArray(bbox, cJSON_CreateNumber(aoi->bbox[1]));
   cJSON_AddItemToArray(bbox, cJSON_CreateNumber(aoi->bbox[2]));
@@ -511,6 +549,105 @@ char *anchor_site_meta_to_json(const AnchorAoi *aoi, int trust_score) {
     cJSON_AddItemToArray(recs, r);
   }
   cJSON_AddItemToObject(o, "receivers", recs);
+  for (i = 0; i < aoi->n_contacts; i++) {
+    cJSON *c = cJSON_CreateObject();
+    cJSON_AddStringToObject(c, "role", aoi->contacts[i].role);
+    cJSON_AddStringToObject(c, "name", aoi->contacts[i].name);
+    cJSON_AddStringToObject(c, "channel", aoi->contacts[i].channel);
+    cJSON_AddItemToArray(contacts, c);
+  }
+  cJSON_AddItemToObject(o, "contacts", contacts);
+  s = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return s;
+}
+
+int anchor_load_sites_index(const char *path, AnchorSiteInfo *out, size_t max_n, size_t *n_out) {
+  char *text;
+  cJSON *root;
+  cJSON *arr;
+  cJSON *it;
+  size_t n = 0;
+  if (!path || !out || !n_out) return -1;
+  *n_out = 0;
+  text = read_file(path, NULL);
+  if (!text) return -1;
+  root = cJSON_Parse(text);
+  free(text);
+  if (!root) return -1;
+  arr = cJSON_GetObjectItemCaseSensitive(root, "sites");
+  if (!arr) arr = root;
+  cJSON_ArrayForEach(it, arr) {
+    if (n >= max_n) break;
+    memset(&out[n], 0, sizeof(out[n]));
+    copy_str(out[n].id, sizeof(out[n].id), it, "id");
+    copy_str(out[n].name, sizeof(out[n].name), it, "name");
+    copy_str(out[n].aoi_file, sizeof(out[n].aoi_file), it, "aoi_file");
+    copy_str(out[n].country, sizeof(out[n].country), it, "country");
+    n++;
+  }
+  *n_out = n;
+  cJSON_Delete(root);
+  return 0;
+}
+
+char *anchor_sites_to_json(const AnchorSiteInfo *list, size_t n) {
+  cJSON *o = cJSON_CreateObject();
+  cJSON *arr = cJSON_CreateArray();
+  size_t i;
+  char *s;
+  for (i = 0; i < n; i++) {
+    cJSON *it = cJSON_CreateObject();
+    cJSON_AddStringToObject(it, "id", list[i].id);
+    cJSON_AddStringToObject(it, "name", list[i].name);
+    cJSON_AddStringToObject(it, "aoi_file", list[i].aoi_file);
+    cJSON_AddStringToObject(it, "country", list[i].country);
+    cJSON_AddItemToArray(arr, it);
+  }
+  cJSON_AddItemToObject(o, "sites", arr);
+  s = cJSON_PrintUnformatted(o);
+  cJSON_Delete(o);
+  return s;
+}
+
+int anchor_incident_save(const char *data_root, const AnchorSiteState *st, const AnchorAoi *aoi,
+                         char *out_path, size_t out_path_sz) {
+  char dir[512];
+  char path[640];
+  char *json;
+  FILE *f;
+  static unsigned seq = 1;
+  if (!data_root || !st) return -1;
+  snprintf(dir, sizeof(dir), "%s/incidents", data_root);
+#ifdef _WIN32
+  _mkdir(dir);
+#else
+  mkdir(dir, 0755);
+#endif
+  snprintf(path, sizeof(path), "%s/INC-%s-%04u.json", dir, st->scenario_id[0] ? st->scenario_id : "live",
+           seq++);
+  json = anchor_incident_to_json(st, aoi);
+  if (!json) return -1;
+  f = fopen(path, "wb");
+  if (!f) {
+    free(json);
+    return -1;
+  }
+  fputs(json, f);
+  fclose(f);
+  free(json);
+  if (out_path && out_path_sz) snprintf(out_path, out_path_sz, "%s", path);
+  return 0;
+}
+
+char *anchor_incidents_index_json(const char *data_root) {
+  /* Lightweight stub: report folder path; full directory listing is OS-specific. */
+  cJSON *o = cJSON_CreateObject();
+  char dir[512];
+  char *s;
+  snprintf(dir, sizeof(dir), "%s/incidents", data_root ? data_root : "data");
+  cJSON_AddStringToObject(o, "folder", dir);
+  cJSON_AddStringToObject(o, "note", "Incident JSON files are written here on Export / archive.");
   s = cJSON_PrintUnformatted(o);
   cJSON_Delete(o);
   return s;

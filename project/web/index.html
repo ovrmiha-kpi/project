@@ -18,7 +18,7 @@
       <div class="brand-mark">ANCHOR</div>
       <div class="brand-meta">
         <div class="brand-sub" id="site-name">Port of Gdansk</div>
-        <div class="brand-tag">Galileo · AIS · Copernicus Sentinel-1</div>
+        <div class="brand-tag" id="site-authority">Galileo · AIS · Copernicus Sentinel-1</div>
       </div>
     </div>
 
@@ -31,7 +31,13 @@
     </div>
 
     <div class="scenario-controls">
+      <select id="site-select" title="Operating site"></select>
       <select id="scenario-select"></select>
+      <select id="speed-select" title="Replay speed">
+        <option value="1">1x</option>
+        <option value="2">2x</option>
+        <option value="4" selected>4x</option>
+      </select>
       <button id="btn-demo" type="button" class="accent">Full demo</button>
       <button id="btn-run" type="button">Run</button>
       <button id="btn-stop" type="button" class="ghost">Stop</button>
@@ -53,17 +59,18 @@
         <label><span class="swatch sar"></span><input type="checkbox" id="layer-sar" checked /> Sentinel-1</label>
         <label><span class="swatch gnss"></span><input type="checkbox" id="layer-gnss" checked /> Galileo RX</label>
         <label><span class="swatch alert"></span><input type="checkbox" id="layer-alerts" checked /> Alerts</label>
+        <label><span class="swatch alert"></span><input type="checkbox" id="layer-zone" checked /> RFI zone</label>
       </div>
 
       <div class="hud-card story-card" id="story-card">
-        <div class="hud-title">What you are seeing</div>
-        <p id="story-text">Start a scenario to watch live vessel simulation and integrity cross-checks.</p>
+        <div class="hud-title">Situation brief</div>
+        <p id="story-text">Select a site and run a scenario — or treat this as a VTS integrity console.</p>
       </div>
     </section>
 
     <aside class="side">
       <section class="panel fleet-panel">
-        <h2>Fleet simulation</h2>
+        <h2>Fleet</h2>
         <div id="fleet-list" class="fleet-list">
           <p class="muted">No vessels yet — press Run.</p>
         </div>
@@ -84,11 +91,16 @@
       <section class="panel ops-panel">
         <div class="panel-head">
           <h2>VTS response</h2>
-          <button id="btn-export" type="button" class="ghost small">Export incident</button>
+          <div class="btn-row">
+            <button id="btn-export" type="button" class="ghost small">Export</button>
+            <button id="btn-archive" type="button" class="ghost small">Archive</button>
+          </div>
         </div>
         <div id="ops-panel" class="ops">
           <p class="muted">When interference is detected, ANCHOR builds a doctrine-aligned response playbook and impact zone.</p>
         </div>
+        <div id="contacts-panel" class="ops-contacts"></div>
+        <div id="checklist-panel" class="ops-checklist"></div>
       </section>
     </aside>
   </main>

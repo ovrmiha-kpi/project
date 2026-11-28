@@ -1,6 +1,8 @@
 {
   "aoi_id": "gdansk",
   "name": "Port of Gdansk",
+  "country": "Poland",
+  "authority": "Maritime Office in Gdynia / VTS Gulf of Gdansk",
   "bbox": [18.55, 54.35, 18.85, 54.50],
   "center_lon": 18.70,
   "center_lat": 54.40,
@@ -25,6 +27,23 @@
       "lat": 54.38,
       "lon": 18.66,
       "alt_m": 6.0
+    }
+  ],
+  "contacts": [
+    {
+      "role": "VTS Supervisor",
+      "name": "Gulf of Gdansk VTS",
+      "channel": "VHF 71 / vts@umgdy.example"
+    },
+    {
+      "role": "Port Security",
+      "name": "Port of Gdansk Security Duty",
+      "channel": "+48-000-000 / security@portgdansk.example"
+    },
+    {
+      "role": "National RFI desk",
+      "name": "UKE / national interference desk (example)",
+      "channel": "rfi@uke.example"
     }
   ]
 }

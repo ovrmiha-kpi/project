@@ -1,0 +1,16 @@
+{
+  "sites": [
+    {
+      "id": "gdansk",
+      "name": "Port of Gdansk",
+      "country": "Poland",
+      "aoi_file": "aoi/gdansk.json"
+    },
+    {
+      "id": "constanta",
+      "name": "Port of Constanta",
+      "country": "Romania",
+      "aoi_file": "aoi/constanta.json"
+    }
+  ]
+}

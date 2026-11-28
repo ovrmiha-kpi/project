@@ -12,7 +12,7 @@ extern "C" {
 typedef struct AnchorHttpServer AnchorHttpServer;
 
 AnchorHttpServer *anchor_http_create(const char *web_root, int port, AnchorScenarioPlayer *player,
-                                     AnchorAlertBus *bus, const AnchorAoi *aoi);
+                                     AnchorAlertBus *bus, AnchorAoi *aoi);
 void anchor_http_destroy(AnchorHttpServer *s);
 int anchor_http_poll(AnchorHttpServer *s, int timeout_ms);
 void anchor_http_broadcast_tick(AnchorHttpServer *s, const AnchorSiteState *state);

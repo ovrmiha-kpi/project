@@ -1,0 +1,49 @@
+{
+  "aoi_id": "constanta",
+  "name": "Port of Constanta",
+  "country": "Romania",
+  "authority": "Romanian Naval Authority / Border Police",
+  "bbox": [28.55, 44.05, 28.80, 44.25],
+  "center_lon": 28.65,
+  "center_lat": 44.15,
+  "receivers": [
+    {
+      "id": "rx-north-breakwater",
+      "role": "harbour mouth",
+      "lat": 44.16,
+      "lon": 28.68,
+      "alt_m": 8.0
+    },
+    {
+      "id": "rx-vts-tower",
+      "role": "VTS reference",
+      "lat": 44.14,
+      "lon": 28.64,
+      "alt_m": 14.0
+    },
+    {
+      "id": "rx-inner-basin",
+      "role": "inner port",
+      "lat": 44.13,
+      "lon": 28.62,
+      "alt_m": 6.0
+    }
+  ],
+  "contacts": [
+    {
+      "role": "VTS Supervisor",
+      "name": "Constanta VTS Watch",
+      "channel": "VHF 14 / ops-vts@rna.example"
+    },
+    {
+      "role": "Border / Coast Guard",
+      "name": "Romanian Border Police Duty",
+      "channel": "+40-000-000 / cyber-marine@example"
+    },
+    {
+      "role": "National RFI desk",
+      "name": "ANCOM interference desk (example)",
+      "channel": "rfi@ancom.example"
+    }
+  ]
+}

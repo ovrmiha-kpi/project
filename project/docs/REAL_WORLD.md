@@ -20,3 +20,12 @@ Official sources that shaped the operational layer:
 5. Export incident package for authority / cyber desk
 
 Demo scenarios prove the loop end-to-end. Live AIS/OSNMA receivers plug into the same C pipeline later.
+
+## Operator-ready features now in product
+
+- **Multi-site** ports (`Gdansk`, `Constanta`) with authority + escalation contacts
+- **RFI zone localization** from receiver CN0/AGC weights
+- **Doctrine playbook** + browser checklist (persisted per site/scenario)
+- **Incident export + on-disk archive** (`data/incidents/`)
+- **Replay speed control** for drills / contingency exercises
+- Scenario fleet simulation to rehearse VTS response before live feeds arrive

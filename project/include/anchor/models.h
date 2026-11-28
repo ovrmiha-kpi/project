@@ -51,13 +51,23 @@ typedef struct {
 } AnchorReceiver;
 
 typedef struct {
+  char role[64];
+  char name[64];
+  char channel[128];
+} AnchorContact;
+
+typedef struct {
   char aoi_id[ANCHOR_ID_LEN];
   char name[ANCHOR_NAME_LEN];
+  char country[64];
+  char authority[128];
   double bbox[4]; /* lon_min, lat_min, lon_max, lat_max */
   double center_lon;
   double center_lat;
   size_t n_receivers;
   AnchorReceiver receivers[ANCHOR_MAX_RECEIVERS];
+  size_t n_contacts;
+  AnchorContact contacts[8];
 } AnchorAoi;
 
 typedef struct {

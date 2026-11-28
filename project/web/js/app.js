@@ -4,15 +4,23 @@
   const tickLabel = document.getElementById("tick-label");
   const progressBar = document.getElementById("progress-bar");
   const siteName = document.getElementById("site-name");
+  const siteAuthority = document.getElementById("site-authority");
   const select = document.getElementById("scenario-select");
+  const siteSelect = document.getElementById("site-select");
+  const speedSelect = document.getElementById("speed-select");
   const phaseEl = document.getElementById("phase-banner");
   const storyText = document.getElementById("story-text");
   const fleetList = document.getElementById("fleet-list");
   const opsPanel = document.getElementById("ops-panel");
+  const contactsPanel = document.getElementById("contacts-panel");
+  const checklistPanel = document.getElementById("checklist-panel");
+
+  let currentSite = null;
+  let lastPlaybookKey = "";
 
   const STORIES = {
     "01_normal": "Normal ops: AIS tracks match Sentinel-1 detections. Galileo receivers stay authenticated.",
-    "02_jamming": "Coastal jammer: C/N0 collapses and fixes are lost. Ships still move on AIS — navigation integrity is degraded.",
+    "02_jamming": "Coastal jammer: C/N0+AGC collapse and fixes are lost. Ships still move on AIS — navigation integrity is degraded.",
     "03_ais_spoof": "Ghost vessel appears on AIS with no SAR echo. ANCHOR flags the track as untrusted.",
     "04_coordinated": "Coordinated attack: OSNMA fails, receiver PVT jumps, and AIS positions diverge from Sentinel-1 truth.",
   };
@@ -42,21 +50,95 @@
     }
   }
 
+  function checklistKey(siteId, scenarioId) {
+    return `anchor-checklist:${siteId || "site"}:${scenarioId || "none"}`;
+  }
+
+  function loadChecks(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "{}");
+    } catch {
+      return {};
+    }
+  }
+
+  function saveChecks(key, obj) {
+    localStorage.setItem(key, JSON.stringify(obj));
+  }
+
+  function renderChecklist(state) {
+    const pb = state.ops?.playbook || [];
+    if (!pb.length) {
+      checklistPanel.innerHTML = "";
+      lastPlaybookKey = "";
+      return;
+    }
+    const key = checklistKey(currentSite?.aoi_id, state.scenario_id);
+    if (key !== lastPlaybookKey) lastPlaybookKey = key;
+    const saved = loadChecks(key);
+    checklistPanel.innerHTML = `
+      <div class="ops-playbook">
+        <h3>Operator checklist</h3>
+        <div class="check-list">
+          ${pb
+            .map((step, i) => {
+              const id = `c${i}`;
+              const checked = saved[id] ? "checked" : "";
+              return `<label class="check-item"><input type="checkbox" data-cid="${id}" ${checked}/> <span>${i + 1}. ${step}</span></label>`;
+            })
+            .join("")}
+        </div>
+      </div>`;
+    checklistPanel.querySelectorAll("input[type=checkbox]").forEach((el) => {
+      el.addEventListener("change", () => {
+        const obj = loadChecks(key);
+        obj[el.dataset.cid] = el.checked;
+        saveChecks(key, obj);
+      });
+    });
+  }
+
+  function renderContacts(site) {
+    const contacts = site?.contacts || [];
+    if (!contacts.length) {
+      contactsPanel.innerHTML = "";
+      return;
+    }
+    contactsPanel.innerHTML = `
+      <div class="ops-zone">
+        <h3>Escalation contacts</h3>
+        <ul>
+          ${contacts
+            .map(
+              (c) =>
+                `<li><strong>${c.role}</strong> — ${c.name}<br/><span class="mono">${c.channel}</span></li>`
+            )
+            .join("")}
+        </ul>
+      </div>`;
+  }
+
   function renderOps(state) {
     const ops = state.ops;
     if (!ops || (!ops.interference_active && !(ops.playbook || []).length)) {
       opsPanel.innerHTML =
-        '<p class="muted">No active interference response. System monitors Galileo C/N0+AGC, OSNMA, AIS and Sentinel-1.</p>';
+        '<p class="muted">No active interference response. Monitoring Galileo C/N0+AGC, OSNMA, AIS and Sentinel-1.</p>';
+      checklistPanel.innerHTML = "";
       return;
     }
     const zone = ops.zone || {};
     const risk = ops.vessels_at_risk || [];
-    const pb = ops.playbook || [];
     opsPanel.innerHTML = `
       <div class="ops-zone">
         <h3>Estimated RFI zone</h3>
-        <div class="mono">${ops.interference_active ? `${zone.lat?.toFixed?.(4)}, ${zone.lon?.toFixed?.(4)} · r≈${Math.round(zone.radius_m || 0)} m` : "n/a"}</div>
-        <div class="muted" style="margin-top:0.35rem">${zone.method || ""} · median AGC ${ops.median_agc?.toFixed?.(1) ?? "—"} dB</div>
+        <div class="mono">${
+          ops.interference_active
+            ? `${zone.lat?.toFixed?.(4)}, ${zone.lon?.toFixed?.(4)} · r≈${Math.round(zone.radius_m || 0)} m`
+            : "n/a"
+        }</div>
+        <div class="muted" style="margin-top:0.35rem">${zone.method || ""} · median AGC ${
+      ops.median_agc?.toFixed?.(1) ?? "—"
+    } dB</div>
       </div>
       <div class="ops-risk">
         <h3>Vessels at risk (${risk.length})</h3>
@@ -66,11 +148,8 @@
             : "<li>None listed</li>"
         }</ul>
       </div>
-      <div class="ops-playbook">
-        <h3>Response playbook</h3>
-        <ul>${pb.map((s) => `<li>${s}</li>`).join("")}</ul>
-        <div class="muted" style="margin-top:0.45rem;font-size:0.78rem">${ops.doctrine_refs || ""}</div>
-      </div>`;
+      <div class="muted" style="font-size:0.78rem">${ops.doctrine_refs || ""}</div>`;
+    renderChecklist(state);
   }
 
   function renderFleet(ais) {
@@ -86,7 +165,9 @@
           <div class="ship-icon">▲</div>
           <div>
             <div class="ship-name">${s.name}</div>
-            <div class="ship-meta">${s.mmsi} · ${Number(s.sog_kn || 0).toFixed(1)} kn · ${Math.round(s.cog_deg || 0)}°</div>
+            <div class="ship-meta">${s.mmsi} · ${Number(s.sog_kn || 0).toFixed(1)} kn · ${Math.round(
+          s.cog_deg || 0
+        )}°</div>
           </div>
           <div class="ship-badge ${role}">${role}</div>
         </article>`;
@@ -120,9 +201,27 @@
     renderOps(state);
   }
 
+  async function refreshSiteUi(site) {
+    currentSite = site;
+    siteName.textContent = site.name || "Port site";
+    siteAuthority.textContent = site.authority
+      ? `${site.authority} · ${site.country || ""}`
+      : "Galileo · AIS · Copernicus Sentinel-1";
+    renderContacts(site);
+    if (site.center_lon != null) AnchorMap.setCenter(site.center_lon, site.center_lat, 11.8);
+  }
+
   const site = await AnchorAPI.site();
-  siteName.textContent = site.name || "Port site";
   AnchorMap.init([site.center_lon || 18.7, site.center_lat || 54.4]);
+  await refreshSiteUi(site);
+
+  const sites = await AnchorAPI.sites();
+  siteSelect.innerHTML = (sites.sites || [])
+    .map(
+      (s) =>
+        `<option value="${s.id}" ${s.id === site.aoi_id ? "selected" : ""}>${s.name}</option>`
+    )
+    .join("");
 
   const scenarios = await AnchorAPI.scenarios();
   select.innerHTML = (scenarios.scenarios || [])
@@ -130,12 +229,29 @@
     .join("");
   select.value = "04_coordinated";
 
+  await AnchorAPI.setSpeed(Number(speedSelect.value));
+
   async function startSelected() {
     AnchorMap.resetTrails();
     const id = select.value;
     storyText.textContent = STORIES[id] || storyText.textContent;
+    await AnchorAPI.setSpeed(Number(speedSelect.value));
     await AnchorAPI.start(id);
   }
+
+  siteSelect.onchange = async () => {
+    await AnchorAPI.stop();
+    const res = await AnchorAPI.selectSite(siteSelect.value);
+    const fresh = await AnchorAPI.site();
+    await refreshSiteUi(fresh);
+    AnchorMap.resetTrails();
+    applyState(await AnchorAPI.state());
+    storyText.textContent = `Site switched to ${res.name}. Run a scenario to validate integrity for this port.`;
+  };
+
+  speedSelect.onchange = async () => {
+    await AnchorAPI.setSpeed(Number(speedSelect.value));
+  };
 
   document.getElementById("btn-run").onclick = startSelected;
   document.getElementById("btn-stop").onclick = async () => {
@@ -159,7 +275,12 @@
     URL.revokeObjectURL(url);
   };
 
-  ["ais", "trails", "sar", "gnss", "alerts"].forEach((name) => {
+  document.getElementById("btn-archive").onclick = async () => {
+    const res = await AnchorAPI.archiveIncident();
+    storyText.textContent = `Incident archived on server: ${res.path}`;
+  };
+
+  ["ais", "trails", "sar", "gnss", "alerts", "zone"].forEach((name) => {
     const el = document.getElementById(`layer-${name}`);
     if (!el) return;
     el.addEventListener("change", (e) => AnchorMap.setLayerVisible(name, e.target.checked));
@@ -174,7 +295,7 @@
     if (msg.type === "scenario_ended") {
       phaseEl.dataset.phase = "idle";
       phaseEl.textContent = "ENDED";
-      storyText.textContent = "Scenario finished. Run again or try another attack profile.";
+      storyText.textContent = "Scenario finished. Archive the incident or run another profile.";
     }
   });
 

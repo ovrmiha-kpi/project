@@ -13,6 +13,7 @@ struct AnchorScenarioPlayer {
   AnchorScenarioData data;
   AnchorSiteState state;
   int loaded;
+  int speed; /* 1..4 ticks per timer fire */
   AnchorTickCb on_tick;
   AnchorEndedCb on_ended;
   void *userdata;
@@ -48,7 +49,34 @@ AnchorScenarioPlayer *anchor_scenario_create(const char *data_root, const Anchor
   if (aoi) p->aoi = *aoi;
   p->fusion = anchor_fusion_create(&p->aoi);
   p->state.trust_score = 100;
+  p->speed = 1;
   return p;
+}
+
+int anchor_scenario_set_aoi(AnchorScenarioPlayer *p, const AnchorAoi *aoi) {
+  if (!p || !aoi) return -1;
+  anchor_scenario_stop(p);
+  p->aoi = *aoi;
+  anchor_fusion_destroy(p->fusion);
+  p->fusion = anchor_fusion_create(&p->aoi);
+  p->loaded = 0;
+  memset(&p->state, 0, sizeof(p->state));
+  p->state.trust_score = 100;
+  p->n_last_keys = 0;
+  return 0;
+}
+
+void anchor_scenario_set_speed(AnchorScenarioPlayer *p, int speed) {
+  if (!p) return;
+  if (speed < 1) speed = 1;
+  if (speed > 4) speed = 4;
+  p->speed = speed;
+}
+
+int anchor_scenario_speed(const AnchorScenarioPlayer *p) { return p ? p->speed : 1; }
+
+const char *anchor_scenario_data_root(const AnchorScenarioPlayer *p) {
+  return p ? p->data_root : "data";
 }
 
 void anchor_scenario_destroy(AnchorScenarioPlayer *p) {

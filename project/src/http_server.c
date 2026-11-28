@@ -14,7 +14,7 @@ struct AnchorHttpServer {
   char listen_url[64];
   AnchorScenarioPlayer *player;
   AnchorAlertBus *bus;
-  const AnchorAoi *aoi;
+  AnchorAoi *aoi;
   int tick_ms;
 };
 
@@ -101,6 +101,93 @@ static void handle_api(struct mg_connection *c, struct mg_http_message *hm, Anch
     return;
   }
 
+  if (mg_match(hm->uri, mg_str("/api/sites"), NULL) && mg_strcmp(hm->method, mg_str("GET")) == 0) {
+    AnchorSiteInfo list[16];
+    size_t n = 0;
+    char path[640];
+    char *json;
+    snprintf(path, sizeof(path), "%s/sites/index.json", anchor_scenario_data_root(s->player));
+    if (anchor_load_sites_index(path, list, 16, &n) != 0) n = 0;
+    json = anchor_sites_to_json(list, n);
+    send_json(c, 200, json);
+    free(json);
+    return;
+  }
+
+  {
+    struct mg_str caps[2];
+    memset(caps, 0, sizeof(caps));
+    if (mg_match(hm->uri, mg_str("/api/sites/*/select"), caps) &&
+        mg_strcmp(hm->method, mg_str("POST")) == 0) {
+      char id[64];
+      AnchorSiteInfo list[16];
+      size_t n = 0, i;
+      char path[640];
+      AnchorAoi loaded;
+      size_t ncopy;
+      ncopy = caps[0].len < sizeof(id) - 1 ? caps[0].len : sizeof(id) - 1;
+      memcpy(id, caps[0].buf, ncopy);
+      id[ncopy] = '\0';
+      snprintf(path, sizeof(path), "%s/sites/index.json", anchor_scenario_data_root(s->player));
+      if (anchor_load_sites_index(path, list, 16, &n) != 0) {
+        send_json(c, 500, "{\"ok\":false,\"error\":\"sites_index\"}");
+        return;
+      }
+      for (i = 0; i < n; i++) {
+        if (strcmp(list[i].id, id) == 0) break;
+      }
+      if (i >= n) {
+        send_json(c, 404, "{\"ok\":false,\"error\":\"site_not_found\"}");
+        return;
+      }
+      snprintf(path, sizeof(path), "%s/%s", anchor_scenario_data_root(s->player), list[i].aoi_file);
+      if (anchor_load_aoi(path, &loaded) != 0) {
+        send_json(c, 500, "{\"ok\":false,\"error\":\"aoi_load_failed\"}");
+        return;
+      }
+      *s->aoi = loaded;
+      anchor_scenario_set_aoi(s->player, s->aoi);
+      {
+        char buf[160];
+        snprintf(buf, sizeof(buf), "{\"ok\":true,\"site_id\":\"%s\",\"name\":\"%s\"}", s->aoi->aoi_id,
+                 s->aoi->name);
+        send_json(c, 200, buf);
+      }
+      (void)ncopy;
+      return;
+    }
+  }
+
+  if (mg_match(hm->uri, mg_str("/api/speed"), NULL) && mg_strcmp(hm->method, mg_str("POST")) == 0) {
+    int speed = 1;
+    char tmp[128];
+    size_t n = hm->body.len < sizeof(tmp) - 1 ? hm->body.len : sizeof(tmp) - 1;
+    memcpy(tmp, hm->body.buf, n);
+    tmp[n] = '\0';
+    {
+      cJSON *body = cJSON_Parse(tmp);
+      if (body) {
+        cJSON *sp = cJSON_GetObjectItemCaseSensitive(body, "speed");
+        if (cJSON_IsNumber(sp)) speed = sp->valueint;
+        cJSON_Delete(body);
+      }
+    }
+    anchor_scenario_set_speed(s->player, speed);
+    {
+      char buf[64];
+      snprintf(buf, sizeof(buf), "{\"ok\":true,\"speed\":%d}", anchor_scenario_speed(s->player));
+      send_json(c, 200, buf);
+    }
+    return;
+  }
+
+  if (mg_match(hm->uri, mg_str("/api/speed"), NULL) && mg_strcmp(hm->method, mg_str("GET")) == 0) {
+    char buf[64];
+    snprintf(buf, sizeof(buf), "{\"speed\":%d}", anchor_scenario_speed(s->player));
+    send_json(c, 200, buf);
+    return;
+  }
+
   if (mg_match(hm->uri, mg_str("/api/scenarios"), NULL) && mg_strcmp(hm->method, mg_str("GET")) == 0) {
     AnchorScenarioInfo list[16];
     size_t n = 0;
@@ -153,10 +240,39 @@ static void handle_api(struct mg_connection *c, struct mg_http_message *hm, Anch
     return;
   }
 
-  if (mg_match(hm->uri, mg_str("/api/incident"), NULL)) {
+  if (mg_match(hm->uri, mg_str("/api/incident"), NULL) && mg_strcmp(hm->method, mg_str("GET")) == 0) {
     const AnchorSiteState *st = anchor_scenario_state(s->player);
     char *json = anchor_incident_to_json(st, s->aoi);
     send_json(c, 200, json ? json : "{}");
+    free(json);
+    return;
+  }
+
+  if (mg_match(hm->uri, mg_str("/api/incident/archive"), NULL) &&
+      mg_strcmp(hm->method, mg_str("POST")) == 0) {
+    const AnchorSiteState *st = anchor_scenario_state(s->player);
+    char saved[640];
+    if (anchor_incident_save(anchor_scenario_data_root(s->player), st, s->aoi, saved, sizeof(saved)) !=
+        0) {
+      send_json(c, 500, "{\"ok\":false,\"error\":\"save_failed\"}");
+      return;
+    }
+    {
+      cJSON *o = cJSON_CreateObject();
+      char *json;
+      cJSON_AddBoolToObject(o, "ok", 1);
+      cJSON_AddStringToObject(o, "path", saved);
+      json = cJSON_PrintUnformatted(o);
+      cJSON_Delete(o);
+      send_json(c, 200, json);
+      free(json);
+    }
+    return;
+  }
+
+  if (mg_match(hm->uri, mg_str("/api/incidents"), NULL)) {
+    char *json = anchor_incidents_index_json(anchor_scenario_data_root(s->player));
+    send_json(c, 200, json);
     free(json);
     return;
   }
@@ -226,13 +342,19 @@ static void ev_handler(struct mg_connection *c, int ev, void *ev_data) {
 
 static void timer_fn(void *arg) {
   AnchorHttpServer *s = (AnchorHttpServer *)arg;
-  if (s && s->player) {
+  int n;
+  int i;
+  if (!s || !s->player) return;
+  n = anchor_scenario_speed(s->player);
+  if (n < 1) n = 1;
+  for (i = 0; i < n; i++) {
+    if (!anchor_scenario_is_running(s->player)) break;
     anchor_scenario_on_timer(s->player);
   }
 }
 
 AnchorHttpServer *anchor_http_create(const char *web_root, int port, AnchorScenarioPlayer *player,
-                                     AnchorAlertBus *bus, const AnchorAoi *aoi) {
+                                     AnchorAlertBus *bus, AnchorAoi *aoi) {
   AnchorHttpServer *s = (AnchorHttpServer *)calloc(1, sizeof(AnchorHttpServer));
   if (!s) return NULL;
   snprintf(s->web_root, sizeof(s->web_root), "%s", web_root ? web_root : "web");

@@ -105,8 +105,16 @@ void anchor_ops_assess(const AnchorTick *tick, const AnchorAoi *aoi, const Ancho
     if (alerts[i].code == ANCHOR_ALERT_JAMMING) has_jam = 1;
     if (alerts[i].code == ANCHOR_ALERT_SPOOFING_SIGNAL) has_spoof = 1;
     if (alerts[i].code == ANCHOR_ALERT_AIS_SPOOF) {
+      const char *nm = "";
+      size_t k;
       has_ais = 1;
-      add_risk(out, alerts[i].evidence_mmsi, "", "AIS not corroborated by Sentinel-1", alerts[i].lat,
+      for (k = 0; k < tick->n_ais; k++) {
+        if (strcmp(tick->ais[k].mmsi, alerts[i].evidence_mmsi) == 0) {
+          nm = tick->ais[k].name;
+          break;
+        }
+      }
+      add_risk(out, alerts[i].evidence_mmsi, nm, "AIS not corroborated by Sentinel-1", alerts[i].lat,
                alerts[i].lon);
     }
   }
@@ -142,19 +150,19 @@ void anchor_ops_assess(const AnchorTick *tick, const AnchorAoi *aoi, const Ancho
            "UK MGN 719; ANFR/DGITM GNSS interference guide; CASSINI Ch.1 contingency drill; EUSPA OSNMA");
 
   if (has_jam || has_spoof || has_ais) {
-    add_playbook(out, "1. Declare GNSS-degraded mode for the VTS sector");
-    add_playbook(out, "2. Cross-check traffic with coastal radar and visual/optronic ID");
+    add_playbook(out, "Declare GNSS-degraded mode for the VTS sector");
+    add_playbook(out, "Cross-check traffic with coastal radar and visual/optronic ID");
   }
   if (has_jam) {
-    add_playbook(out, "3. Instruct vessels: do not rely solely on GNSS/AIS for navigation");
-    add_playbook(out, "4. Prefer radar plots for collision avoidance while RFI persists");
+    add_playbook(out, "Instruct vessels: do not rely solely on GNSS/AIS for navigation");
+    add_playbook(out, "Prefer radar plots for collision avoidance while RFI persists");
   }
   if (has_spoof || has_ais) {
-    add_playbook(out, "3. Mark affected MMSI tracks as untrusted in the traffic picture");
-    add_playbook(out, "4. Freeze last authenticated Galileo/OSNMA fix where available");
+    add_playbook(out, "Mark affected MMSI tracks as untrusted in the traffic picture");
+    add_playbook(out, "Freeze last authenticated Galileo/OSNMA fix where available");
   }
   if (has_jam || has_spoof || has_ais) {
-    add_playbook(out, "5. File interference incident report to national authority / coast guard");
-    add_playbook(out, "6. Run contingency drill checklist and log recovery actions");
+    add_playbook(out, "File interference incident report to national authority / coast guard");
+    add_playbook(out, "Log recovery actions and schedule post-incident review");
   }
 }
